@@ -5,10 +5,12 @@ import { Menu, X, LogOut, Heart, Building2, CalendarDays, RefreshCw, Shield, Hea
 import { useState, useRef, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import SearchBar from "@/components/SearchBar";
+import ReserveSpaceModal from "@/components/ReserveSpaceModal";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isReserveOpen, setIsReserveOpen] = useState(false);
 
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -131,12 +133,13 @@ export default function Navbar() {
                 <Heart className="h-4 w-4" />
               </button>
 
-              <Link href="/add-event" className="hidden sm:flex">
-                <button className="flex items-center gap-1.5 bg-[#1366E6] hover:bg-[#1059CC] text-white px-4 py-2 rounded-full text-sm font-semibold transition shadow-md hover:shadow-lg">
-                  <CalendarDays className="h-4 w-4" />
-                  <span className="hidden xl:inline">Reserve Space</span>
-                </button>
-              </Link>
+              <button
+                onClick={() => setIsReserveOpen(true)}
+                className="hidden sm:flex items-center gap-1.5 bg-[#1366E6] hover:bg-[#1059CC] text-white px-4 py-2 rounded-full text-sm font-semibold transition shadow-md hover:shadow-lg cursor-pointer"
+              >
+                <CalendarDays className="h-4 w-4" />
+                <span className="hidden xl:inline">Reserve Space</span>
+              </button>
 
               {/* Profile */}
               <div className="relative ml-1" ref={profileRef}>
@@ -203,17 +206,18 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-              <Link
-                href="/add-event"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-4 py-3 rounded-lg text-base font-semibold text-white bg-[#1366E6] text-center mt-2"
+              <button
+                onClick={() => { setIsMobileMenuOpen(false); setIsReserveOpen(true); }}
+                className="block w-full px-4 py-3 rounded-lg text-base font-semibold text-white bg-[#1366E6] text-center mt-2 cursor-pointer"
               >
                 Reserve Space
-              </Link>
+              </button>
             </div>
           </div>
         )}
       </nav>
+
+      <ReserveSpaceModal isOpen={isReserveOpen} onClose={() => setIsReserveOpen(false)} />
     </>
   );
 }
