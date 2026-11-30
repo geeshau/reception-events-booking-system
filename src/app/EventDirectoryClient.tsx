@@ -11,7 +11,7 @@ export default function EventDirectoryClient({ events, clients = [], rooms = [] 
     <>
       <div className="space-y-3 sm:space-y-4">
         {events.length === 0 ? (
-          <div className="border border-gray-200 dark:border-[#262626] rounded-lg p-8 sm:p-12 text-center text-gray-500 dark:text-gray-400 text-sm sm:text-base">
+          <div className="border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-8 sm:p-12 text-center text-[#475569] dark:text-[#94A3B8] text-sm sm:text-base">
             There are no scheduled events at this time.
           </div>
         ) : (
@@ -19,7 +19,7 @@ export default function EventDirectoryClient({ events, clients = [], rooms = [] 
             <div 
               key={event.id}
               onClick={() => setSelectedEventId(event.id)}
-              className="border border-gray-200 dark:border-[#262626] rounded-lg hover:border-gray-300 dark:hover:border-[#404040] transition-colors overflow-hidden bg-white dark:bg-[#141414] cursor-pointer"
+              className="border border-[#E2E8F0] dark:border-[#334155] rounded-xl hover:border-[#1366E6]/30 dark:hover:border-[#1366E6]/30 transition-all overflow-hidden bg-white dark:bg-[#1E293B] cursor-pointer shadow-sm hover:shadow-md"
             >
               <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                 {(event.rooms?.image_url || event.image_url || event.poster_url) && (

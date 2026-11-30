@@ -4,9 +4,22 @@ import * as React from "react"
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Calendar, CheckCircle, Users, ChevronRight, Edit2, ExternalLink, X, Clock, MapPin, AlignLeft, User } from 'react-feather'
+import { Star } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { deleteEvent } from "@/app/actions/events"
+
+// Rotating event card images for visual variety
+const eventCardImages = [
+  "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=400&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=500&fit=crop",
+]
+
+// Badge colors cycling for visual variety
+const badgeColors = ["bg-[#1366E6]", "bg-[#F97316]", "bg-[#10B981]", "bg-[#EF4444]", "bg-[#8B5CF6]"]
 
 export default function UpcomingEventsList({ events }: { events: any[] }) {
   const router = useRouter()
@@ -21,8 +34,6 @@ export default function UpcomingEventsList({ events }: { events: any[] }) {
     try {
       await deleteEvent(id)
       setSelectedEvent(null)
-      // Hard refresh or rely on server action's revalidatePath
-      // Next.js will auto-refresh the data since it's a server action with revalidatePath("/") or ("/calendar")
     } catch(err) {
       console.error(err)
       alert("Error deleting event")
@@ -40,78 +51,115 @@ export default function UpcomingEventsList({ events }: { events: any[] }) {
     }
   }
 
+  // Short date for card badge
+  const formatShortDate = (dateStr: string) => {
+    if (!dateStr) return ""
+    try {
+      const d = new Date(dateStr)
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    } catch {
+      return dateStr
+    }
+  }
+
+  // Days until event
+  const daysUntil = (dateStr: string) => {
+    const now = new Date()
+    now.setHours(0, 0, 0, 0)
+    const eventDate = new Date(dateStr)
+    eventDate.setHours(0, 0, 0, 0)
+    const diff = Math.round((eventDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+    if (diff === 0) return "Today"
+    if (diff === 1) return "Tomorrow"
+    return `In ${diff} days`
+  }
+
   const upcomingEventsList = events
     .filter(e => new Date(e.date) >= new Date(new Date().setHours(0,0,0,0)))
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-lg shadow overflow-hidden border border-gray-100 dark:border-slate-800">
-      <div className="px-6 py-5 border-b border-gray-200 dark:border-slate-800">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100">Upcoming Events</h3>
+    <div>
+      {/* Section Header */}
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <div className="geo-accent" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Upcoming Events</h2>
+        </div>
+        <Link href="/calendar" className="text-sm font-semibold text-[#1366E6] hover:underline flex items-center gap-1">
+          View Calendar <ChevronRight className="h-4 w-4" />
+        </Link>
       </div>
-      
-      <div className="divide-y divide-gray-200 dark:divide-slate-800">
-        {upcomingEventsList.length === 0 ? (
-          <div className="p-6 text-center text-gray-500">No upcoming events found.</div>
-        ) : (
-          upcomingEventsList.slice(0, 5).map((event) => (
-            <div 
-              key={event.id} 
-              className="p-6 event-card transition duration-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800/50"
+
+      {upcomingEventsList.length === 0 ? (
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow border border-[#E2E8F0] dark:border-[#334155] p-12 text-center">
+          <Calendar className="h-12 w-12 text-[#94A3B8] mx-auto mb-3" />
+          <p className="text-[#475569] dark:text-[#94A3B8]">No upcoming events found.</p>
+          <Link href="/add-event">
+            <button className="mt-4 bg-[#1366E6] hover:bg-[#1059CC] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition">
+              Create Event
+            </button>
+          </Link>
+        </div>
+      ) : (
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none' }}>
+          {upcomingEventsList.slice(0, 5).map((event, i) => (
+            <div
+              key={event.id}
+              className="min-w-[260px] sm:min-w-[280px] snap-start flex-shrink-0 group cursor-pointer"
               onClick={() => handleEventClick(event)}
             >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-primary-500 rounded-lg p-3 text-white shadow-sm">
-                    <Calendar className="h-6 w-6" />
-                  </div>
-                  <div className="ml-4">
-                    <h4 className="text-lg font-medium text-gray-900 dark:text-gray-100">{event.title}</h4>
-                    <div className="mt-1 flex flex-wrap items-center text-sm text-gray-500 dark:text-gray-400">
-                      <div className="flex items-center mr-4">
-                        <Calendar className="mr-1 h-4 w-4" />
-                        <span>{formatDate(event.date)} • {event.start_time?.substring(0, 5) || "TBD"}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <MapPin className="mr-1 h-4 w-4" />
-                        <span>{event.location || "No Location specified"}</span>
-                      </div>
-                    </div>
-                    <div className="mt-2 flex flex-wrap">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 mr-2">
-                        Upcoming
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-4 md:mt-0 flex space-x-3">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-300"
+              <div className="relative rounded-2xl overflow-hidden h-[340px] shadow-lg group-hover:shadow-xl transition-shadow">
+                {/* Background Image */}
+                <img
+                  src={eventCardImages[i % eventCardImages.length]}
+                  alt={event.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                {/* Top Badges */}
+                <div className="absolute top-3 left-3 right-3 flex justify-between items-start">
+                  <span className={`${badgeColors[i % badgeColors.length]} text-white text-xs font-bold px-2.5 py-1 rounded-full`}>
+                    {daysUntil(event.date)}
+                  </span>
+                  <button
+                    className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-1.5 rounded-full transition opacity-0 group-hover:opacity-100"
                     onClick={(e) => {
                       e.stopPropagation()
                       router.push(`/edit-event/${event.id}`)
                     }}
                   >
-                    <Edit2 className="mr-2 h-4 w-4" />
-                    Edit
-                  </Button>
+                    <Edit2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                {/* Bottom Content */}
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <h3 className="text-white font-bold text-base truncate">{event.title}</h3>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <MapPin className="h-3 w-3 text-white/70 flex-shrink-0" />
+                    <p className="text-white/70 text-xs truncate">{event.location || "No location"}</p>
+                  </div>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-white/80" />
+                      <span className="text-white font-semibold text-sm">
+                        {formatShortDate(event.date)} • {event.start_time?.substring(0, 5) || "TBD"}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Star className="h-3.5 w-3.5 text-yellow-400 fill-yellow-400" />
+                      <span className="text-white text-sm font-semibold">New</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          ))
-        )}
-      </div>
-      
-      <div className="px-6 py-4 bg-gray-50 dark:bg-slate-900/50 text-right">
-        <Link href="/calendar">
-          <Button variant="default" className="inline-flex items-center">
-            View All Events
-            <ChevronRight className="ml-2 h-4 w-4" />
-          </Button>
-        </Link>
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* Reused Event Modal from Calendar Page */}
       {selectedEvent && (

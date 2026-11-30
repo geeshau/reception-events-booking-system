@@ -8,9 +8,10 @@ export default async function AddEventPage() {
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-500">
-      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl shadow-lg p-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Schedule New Event</h1>
-        <p className="text-gray-500 dark:text-gray-400 mb-8">
+      <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl shadow-lg p-8">
+        <div className="geo-accent" />
+        <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white mb-2">Schedule New Event</h1>
+        <p className="text-[#475569] dark:text-[#94A3B8] mb-8">
           The system will automatically prevent room double-bookings in real-time.
         </p>
         

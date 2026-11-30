@@ -61,10 +61,10 @@ export default async function Home() {
   }).filter(Boolean)
 
   const stats = [
-    { label: 'Total Revenue', value: `KSh ${events.reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: DollarSign, color: 'bg-[#00a650]' },
-    { label: 'Upcoming Events', value: events.filter(e => e.date && new Date(e.date) >= new Date(new Date().setHours(0,0,0,0))).length.toString(), icon: Calendar, color: 'bg-blue-500' },
-    { label: 'Paid Revenue', value: `KSh ${events.filter(e => e.payment_status === 'paid').reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: CheckCircle, color: 'bg-emerald-500' },
-    { label: 'Pending Payment', value: `KSh ${events.filter(e => e.payment_status !== 'paid').reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: ExternalLink, color: 'bg-rose-500' },
+    { label: 'Total Revenue', value: `KSh ${events.reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: DollarSign, color: 'bg-[#1366E6]' },
+    { label: 'Upcoming Events', value: events.filter(e => e.date && new Date(e.date) >= new Date(new Date().setHours(0,0,0,0))).length.toString(), icon: Calendar, color: 'bg-[#F97316]' },
+    { label: 'Paid Revenue', value: `KSh ${events.filter(e => e.payment_status === 'paid').reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: CheckCircle, color: 'bg-[#10B981]' },
+    { label: 'Pending Payment', value: `KSh ${events.filter(e => e.payment_status !== 'paid').reduce((acc, curr) => acc + (Number(curr.total_cost) || 0), 0).toLocaleString()}`, icon: ExternalLink, color: 'bg-[#EF4444]' },
   ];
 
   const sortedEvents = [...events].sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime())
@@ -107,18 +107,19 @@ export default async function Home() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white tracking-tight">Dashboard</h1>
-          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-1">Overview of events, revenue and schedule</p>
+          <div className="geo-accent" />
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">Dashboard</h1>
+          <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] mt-1">Overview of events, revenue and schedule</p>
         </div>
         <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
           <Link href="/calendar" className="flex-1 sm:flex-initial">
-            <button className="w-full sm:w-auto flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-[#141414] border border-gray-200 dark:border-[#262626] rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition">
+            <button className="w-full sm:w-auto flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-[#475569] dark:text-[#94A3B8] bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-lg hover:bg-[#F8FAFC] dark:hover:bg-[#334155] transition">
               <Calendar className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
               Full Calendar
             </button>
           </Link>
           <Link href="/add-event" className="flex-1 sm:flex-initial">
-            <button className="w-full sm:w-auto flex items-center justify-center bg-[#00a650] hover:bg-[#008f44] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg transition font-semibold text-xs sm:text-sm">
+            <button className="w-full sm:w-auto flex items-center justify-center bg-[#1366E6] hover:bg-[#1059CC] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg transition font-semibold text-xs sm:text-sm shadow-md">
               <Plus className="mr-1.5 sm:mr-2 h-4 w-4 sm:h-5 sm:w-5" />
               Add Event
             </button>
@@ -129,14 +130,14 @@ export default async function Home() {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-white dark:bg-[#141414] border border-gray-200 dark:border-[#262626] p-4 sm:p-5 rounded-lg">
+          <div key={i} className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] p-4 sm:p-5 rounded-xl shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 line-clamp-1">{stat.label}</p>
-              <div className={`p-1.5 rounded ${stat.color} bg-opacity-10`}>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] line-clamp-1">{stat.label}</p>
+              <div className={`p-1.5 rounded-lg ${stat.color} bg-opacity-10`}>
                 <stat.icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${stat.color.replace('bg-', 'text-')}`} />
               </div>
             </div>
-            <p className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white break-words">{stat.value}</p>
+            <p className="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white break-words">{stat.value}</p>
           </div>
         ))}
       </div>

@@ -26,7 +26,7 @@ export default function EmailCampaignsClient({ clients }: { clients: any[] }) {
   }
 
   return (
-    <div className="bg-white dark:bg-[#141414] rounded-xl shadow-sm border border-gray-200 dark:border-[#262626] p-6">
+    <div className="bg-white dark:bg-[#1E293B] rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#334155] p-6">
       {errorText && (
         <div className="p-3 bg-red-100 border border-red-200 text-red-700 rounded-lg text-sm mb-4">
           {errorText}
@@ -34,8 +34,8 @@ export default function EmailCampaignsClient({ clients }: { clients: any[] }) {
       )}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Recipient</label>
-          <select name="recipients" className="w-full px-3 py-2 border border-gray-200 dark:border-[#262626] rounded-lg bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-white">
+          <label className="block text-sm font-medium text-[#0F172A] dark:text-[#E2E8F0] mb-1">Recipient</label>
+          <select name="recipients" className="w-full px-3 py-2 border border-[#E2E8F0] dark:border-[#334155] rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-white">
             <option value="all">All clients with email</option>
             {clients.filter(c => c.email).map(c => (
               <option key={c.id} value={c.id}>{c.first_name} {c.last_name} ({c.email})</option>
@@ -43,15 +43,15 @@ export default function EmailCampaignsClient({ clients }: { clients: any[] }) {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject</label>
-          <input type="text" name="subject" required className="w-full px-3 py-2 border border-gray-200 dark:border-[#262626] rounded-lg bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-white" />
+          <label className="block text-sm font-medium text-[#0F172A] dark:text-[#E2E8F0] mb-1">Subject</label>
+          <input type="text" name="subject" required className="w-full px-3 py-2 border border-[#E2E8F0] dark:border-[#334155] rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-white" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
-          <textarea name="body" required rows={8} className="w-full px-3 py-2 border border-gray-200 dark:border-[#262626] rounded-lg bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-white" />
+          <label className="block text-sm font-medium text-[#0F172A] dark:text-[#E2E8F0] mb-1">Message</label>
+          <textarea name="body" required rows={8} className="w-full px-3 py-2 border border-[#E2E8F0] dark:border-[#334155] rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-white" />
         </div>
-        <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-[#262626]">
-          <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white" disabled={loading}>
+        <div className="flex justify-end gap-3 pt-4 border-t border-[#E2E8F0] dark:border-[#334155]">
+          <Button type="submit" className="bg-[#1366E6] hover:bg-[#1059CC] text-white shadow-md" disabled={loading}>
             <Send className="h-4 w-4 mr-2" />
             {loading ? "Sending..." : "Send Campaign"}
           </Button>
